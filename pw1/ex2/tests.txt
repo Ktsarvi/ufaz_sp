@@ -1,0 +1,64 @@
+Test 1: Normal month (capitalized)
+Input:
+March
+
+Expected Output:
+Enter month name: March
+Month number: 3
+Days: 31
+
+
+Test 2: February (testing the 28 days requirement)
+Input:
+February
+
+Expected Output:
+Enter month name: February
+Month number: 2
+Days: 28
+
+
+Test 3: Lowercase input
+Input:
+september
+
+Expected Output:
+Enter month name: september
+Month number: 9
+Days: 30
+
+
+Test 4: First and last months
+Input:
+January
+
+Expected Output:
+Enter month name: January
+Month number: 1
+Days: 31
+
+Input:
+December
+
+Expected Output:
+Enter month name: December
+Month number: 12
+Days: 31
+
+
+Test 5: Invalid month name
+Input:
+Funday
+
+Expected Output:
+Enter month name: Funday
+Error: 'Funday' is not a valid month name.
+
+
+Test 6: Numbers or symbols
+Input:
+12
+
+Expected Output:
+Enter month name: 12
+Error: '12' is not a valid month name.

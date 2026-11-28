@@ -3,7 +3,7 @@ Input:
 Hello World
 
 Expected Output:
-Enter a string: 
+Enter a string: Hello World 
 Copied string:
 Hello World
 Length: 11
@@ -14,7 +14,7 @@ Input:
 UFAZ System Programming 2026!
 
 Expected Output:
-Enter a string: 
+Enter a string: UFAZ System Programming 2026!
 Copied string:
 UFAZ System Programming 2026!
 Length: 29
@@ -25,7 +25,7 @@ Input:
 A
 
 Expected Output:
-Enter a string: 
+Enter a string: A
 Copied string:
 A
 Length: 1
