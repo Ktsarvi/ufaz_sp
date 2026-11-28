@@ -1,0 +1,66 @@
+Test 1: Regular text with spaces
+Input:
+Hello World
+
+Expected Output:
+Enter a string: Hello World 
+C representation:
+Hello World
+
+
+Test 2: String with Tab character
+Input:
+Hello	World (press Tab between Hello and World)
+
+Expected Output:
+Enter a string: Hello	World 
+C representation:
+Hello\tWorld
+
+
+Test 3: Double quotes, single quotes, and backslashes
+Input:
+He said "don't touch C:\folder"
+
+Expected Output:
+Enter a string: He said "don't touch C:\folder"
+C representation:
+He said \"don\'t touch C:\\folder\"
+
+
+Test 4: Mixed symbols and regular characters
+Input:
+int a = 10; /* note */
+
+Expected Output:
+Enter a string: int a = 10; /* note */
+C representation:
+int a = 10; /* note */
+
+
+Test 5: Testing with newline (\n) if Enter key is not stripped
+If you comment out the line that strips '\n' from fgets:
+Input:
+Hello
+
+Expected Output:
+Enter a string: Hello
+C representation:
+Hello\n
+
+Test 6: Empty String
+Input:
+
+
+Expected Output:
+Enter a string: 
+C representation:
+
+
+Test 7: Ctrl + letter 
+Input:
+^V (press Ctrl+V)
+
+Expected Output:
+Enter a string: ^V
+C representation: \026
