@@ -1,0 +1,25 @@
+Commands for you to run easily (copy-paste):
+
+General:
+gcc -Wall -Wextra -std=c11 -o program program.c
+.\program.exe
+
+Exercice 1:
+cd ex1
+gcc -Wall -Wextra -std=c11 -o exercice1 exercice1.c
+.\exercice1.exe
+
+Exercice 2:
+cd ex2
+gcc -Wall -Wextra -std=c11 -o exercice2 exercice2.c
+.\exercice2.exe
+
+Exercice 3:
+cd ex3
+gcc -Wall -Wextra -std=c11 -o exercice3 exercice3.c
+.\exercice3.exe
+
+Exercice 4:
+cd ex4
+gcc -Wall -Wextra -std=c11 -o exercice4 exercice4.c
+.\exercice4.exe
