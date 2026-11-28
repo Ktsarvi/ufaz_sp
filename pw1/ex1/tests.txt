@@ -1,0 +1,42 @@
+Test 1: Normal sentence with spaces
+Input:
+Hello World
+
+Expected Output:
+Enter a string: 
+Copied string:
+Hello World
+Length: 11
+
+
+Test 2: Text with numbers and symbols
+Input:
+UFAZ System Programming 2026!
+
+Expected Output:
+Enter a string: 
+Copied string:
+UFAZ System Programming 2026!
+Length: 29
+
+
+Test 3: Single character
+Input:
+A
+
+Expected Output:
+Enter a string: 
+Copied string:
+A
+Length: 1
+
+
+Test 4: Empty string (user just presses Enter)
+Input:
+(press Enter)
+
+Expected Output:
+Enter a string: 
+Copied string:
+
+Length: 0
