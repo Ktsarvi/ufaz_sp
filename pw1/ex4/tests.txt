@@ -1,0 +1,59 @@
+Test 1: Regular text without escape sequences
+Input:
+Hello World
+
+Expected Output:
+Enter a C-escaped string: Hello World
+Translated string:
+Hello World
+
+
+Test 2: Escaped tab (\t)
+Input:
+Hello\tWorld
+
+Expected Output:
+Enter a C-escaped string: Hello\tWorld
+Translated string:
+Hello	World
+
+
+Test 3: Escaped quotes and backslashes
+Input:
+He said \"don\'t touch C:\\folder\"
+
+Expected Output:
+Enter a C-escaped string: He said \"don\'t touch C:\\folder\"
+Translated string:
+He said "don't touch C:\folder"
+
+
+Test 4: Mixed regular characters and symbols
+Input:
+int a = 10; /* note */
+
+Expected Output:
+Enter a C-escaped string: int a = 10; /* note */
+Translated string:
+int a = 10; /* note */
+
+
+Test 5: Escaped newline (\n)
+Input:
+Hello\nWorld
+
+Expected Output:
+Enter a C-escaped string: Hello\nWorld
+Translated string:
+Hello
+World
+
+
+Test 6: Octal representation (\101 is 'A')
+Input:
+Letter: \101
+
+Expected Output:
+Enter a C-escaped string: Letter: \101
+Translated string:
+Letter: A
