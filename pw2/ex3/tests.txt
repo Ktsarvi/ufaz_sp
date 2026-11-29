@@ -1,0 +1,42 @@
+Test 1: Standard radius (r = 5.0)
+Input:
+5.0
+
+Expected Output:
+Enter radius: Perimeter: 31.4159
+Area: 78.5398
+
+
+Test 2: Unit circle radius (r = 1.0)
+Input:
+1.0
+
+Expected Output:
+Enter radius: Perimeter: 6.2832
+Area: 3.1416
+
+
+Test 3: Radius of 0
+Input:
+0.0
+
+Expected Output:
+Enter radius: Perimeter: 0.0000
+Area: 0.0000
+
+
+Test 4: Decimal radius (r = 2.5)
+Input:
+2.5
+
+Expected Output:
+Enter radius: Perimeter: 15.7080
+Area: 19.6350
+
+
+Test 5: Negative radius (error handling)
+Input:
+-3.0
+
+Expected Output:
+Enter radius: Error: Radius cannot be negative.

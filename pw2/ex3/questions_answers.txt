@@ -1,0 +1,40 @@
+UFAZ - System Programming - PW02 Exercice 3
+Answers to the Theoretical Questions
+
+1. Smallest compilation line to create an executable program:
+   gcc -o circle main.c perimeter.c area.c
+
+   (Or with standard university warning flags):
+   gcc -Wall -Wextra -std=c11 -o circle main.c perimeter.c area.c
+
+
+2. Decomposed compilation commands:
+
+   Step A - Compile each source file separately to generate object files (.o):
+     gcc -c main.c
+     gcc -c perimeter.c
+     gcc -c area.c
+
+   Step B - Link-editing command to create the final executable:
+     gcc -o circle main.o perimeter.o area.o
+
+   If you modify area.c:
+     Only area.c needs to be recompiled, followed by relinking:
+       gcc -c area.c
+       gcc -o circle main.o perimeter.o area.o
+
+   What happens if you modify pi.h instead:
+     pi.h is a header file included by main.c, perimeter.c, and area.c.
+     Because all three source files depend on pi.h, modifying pi.h invalidates
+     all three object files (main.o, perimeter.o, area.o).
+     Therefore, all three files must be recompiled, followed by relinking:
+       gcc -c main.c
+       gcc -c perimeter.c
+       gcc -c area.c
+       gcc -o circle main.o perimeter.o area.o
+
+
+3. Makefile automation:
+   Automated in the included Makefile with dependency tracking:
+     - 'make' compiles only the files that changed and links them.
+     - 'make clean' removes all intermediate .o files and the final executable.
