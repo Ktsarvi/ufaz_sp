@@ -1,0 +1,47 @@
+Test 1: Standard list of positive floating-point numbers
+Input:
+5.4 1.2 9.8 3.1 7.0 q
+
+Expected Output:
+Enter floating-point numbers (end with a non-number or EOF):
+Sorted array:
+1.20 3.10 5.40 7.00 9.80 
+
+
+Test 2: Mixed positive and negative numbers
+Input:
+-2.5 10.0 0.0 -8.4 3.7 q
+
+Expected Output:
+Enter floating-point numbers (end with a non-number or EOF):
+Sorted array:
+-8.40 -2.50 0.00 3.70 10.00 
+
+
+Test 3: Already sorted array
+Input:
+1.1 2.2 3.3 4.4 q
+
+Expected Output:
+Enter floating-point numbers (end with a non-number or EOF):
+Sorted array:
+1.10 2.20 3.30 4.40 
+
+
+Test 4: Single number
+Input:
+42.5 q
+
+Expected Output:
+Enter floating-point numbers (end with a non-number or EOF):
+Sorted array:
+42.50 
+
+
+Test 5: Invalid input / no numbers provided
+Input:
+abc
+
+Expected Output:
+Enter floating-point numbers (end with a non-number or EOF):
+Error: Failed to read numbers or no valid numbers provided.
