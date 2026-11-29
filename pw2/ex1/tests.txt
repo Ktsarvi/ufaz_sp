@@ -1,0 +1,41 @@
+Test 1: Standard text file
+Input file (foo):
+Hello UFAZ System Programming!
+This is PW02 Exercice 1.
+
+Expected Output:
+File 'foo' successfully copied to 'bar'.
+
+Resulting file (bar):
+Hello UFAZ System Programming!
+This is PW02 Exercice 1.
+
+
+Test 2: Single line with spaces and numbers
+Input file (foo):
+2026 computer science test #123
+
+Expected Output:
+File 'foo' successfully copied to 'bar'.
+
+Resulting file (bar):
+2026 computer science test #123
+
+
+Test 3: Empty file
+Input file (foo):
+(empty file, 0 bytes)
+
+Expected Output:
+File 'foo' successfully copied to 'bar'.
+
+Resulting file (bar):
+(empty file, 0 bytes)
+
+
+Test 4: Source file does not exist
+Input:
+(file 'foo' is missing)
+
+Expected Output:
+Error: Could not open source file 'foo'.
