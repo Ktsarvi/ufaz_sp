@@ -1,0 +1,71 @@
+Test 1: Default 10 lines from 15-line file
+Command:
+.\exercice4.exe sample.txt
+
+Expected Output:
+Line 6
+Line 7
+Line 8
+Line 9
+Line 10
+Line 11
+Line 12
+Line 13
+Line 14
+Line 15
+
+
+Test 2: Custom number of lines (-n 3)
+Command:
+.\exercice4.exe -n 3 sample.txt
+
+Expected Output:
+Line 13
+Line 14
+Line 15
+
+
+Test 3: Requesting more lines than available in file (-n 20 on 15-line file)
+Command:
+.\exercice4.exe -n 20 sample.txt
+
+Expected Output:
+Line 1
+Line 2
+Line 3
+Line 4
+Line 5
+Line 6
+Line 7
+Line 8
+Line 9
+Line 10
+Line 11
+Line 12
+Line 13
+Line 14
+Line 15
+
+
+Test 4: Requesting 1 line (-n 1)
+Command:
+.\exercice4.exe -n 1 sample.txt
+
+Expected Output:
+Line 15
+
+
+Test 5: Non-existent file
+Command:
+.\exercice4.exe missing.txt
+
+Expected Output:
+Error: Could not open file 'missing.txt'.
+
+
+Test 6: Invalid -n argument (negative or zero)
+Command:
+.\exercice4.exe -n 0 sample.txt
+
+Expected Output:
+Error: Number of lines must be positive.
