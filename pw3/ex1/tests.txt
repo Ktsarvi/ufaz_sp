@@ -1,0 +1,58 @@
+Run the commands in order from pw3/ex1 on a POSIX system. Setup builds the
+program in a fresh temporary directory and uses that directory for all fixtures.
+A successful cmp prints nothing and exits with status 0.
+
+Setup
+    work_dir=$(mktemp -d)
+    gcc -std=c11 -Wall -Wextra -pedantic exercise1.c -o "$work_dir/exercise1"
+    cd "$work_dir"
+
+Test 1 - Copy multiline text over a longer destination
+    printf 'First line\nSecond line\n' > source.txt
+    printf 'Old destination contents that are longer than the new file.\n' > bar.txt
+    printf 'source.txt\nbar.txt\n' | ./exercise1 && cmp source.txt bar.txt
+Both filename prompts should appear. The program should exit with status 0
+and bar.txt should contain exactly the two source lines.
+
+Test 2 - Copy an empty file
+    : > empty.txt
+    printf 'empty.txt\nbar.txt\n' | ./exercise1 && cmp empty.txt bar.txt
+The program should exit with status 0 and truncate bar.txt to zero bytes.
+
+Test 3 - Copy a binary file larger than one buffer
+    printf '\000\377' > large.bin
+    awk 'BEGIN { for (i = 0; i < 5000; i++) printf "%04d\n", i }' >> large.bin
+    printf 'large.bin\nbar.txt\n' | ./exercise1 && cmp large.bin bar.txt
+The program should exit with status 0 and all 25,002 bytes should match.
+
+Test 4 - Enter a destination other than bar.txt
+    printf 'Keep this file.\n' > alternate.expected
+    cp alternate.expected alternate.txt
+    printf 'source.txt\nalternate.txt\n' | ./exercise1 &&
+        cmp alternate.expected alternate.txt && cmp source.txt bar.txt
+The current program exits with status 0, leaves alternate.txt as it was, and
+copies source.txt to bar.txt. The prompt implies that alternate.txt should
+receive the copy.
+
+Test 5 - Source file is missing
+    printf 'missing.txt\nbar.txt\n' | ./exercise1 > stdout.txt 2> stderr.txt
+    echo "$?"
+    cat stdout.txt stderr.txt
+    cmp source.txt bar.txt
+The program should exit with a nonzero status. Stdout should contain only the
+source prompt, stderr should start with "Open source:", and bar.txt should
+retain its contents.
+
+Test 6 - Destination path is a directory
+    mkdir blocked
+    (
+        cd blocked
+        mkdir bar.txt
+        printf '../source.txt\nbar.txt\n' | ../exercise1 > stdout.txt 2> stderr.txt
+        echo "$?"
+        cat stdout.txt stderr.txt
+        test -d bar.txt
+    )
+Both prompts should appear, the program should exit with a nonzero status,
+stderr should start with "Open destination:", and bar.txt should still be a
+directory.

@@ -1,0 +1,36 @@
+Run the commands from pw3/ex3 on a POSIX system. Setup builds the program in a
+fresh temporary directory and uses that directory for all fixtures.
+A successful cmp prints nothing and exits with status 0.
+
+Setup
+    work_dir=$(mktemp -d)
+    gcc -std=c11 -Wall -Wextra -pedantic exercise3.c -o "$work_dir/exercise3"
+    cd "$work_dir"
+
+Test 1 - Echo a short stream from a pipe
+    printf 'First line\n\tSecond line' > text.in
+    printf 'First line\n\tSecond line' | ./exercise3 > text.out && cmp text.in text.out
+The program should exit with status 0 and preserve the line break, the tab, and
+the final line without a newline.
+
+Test 2 - Stop when the first read reaches EOF
+    : > empty.in
+    ./exercise3 < empty.in > empty.out && cmp empty.in empty.out
+The program should exit with status 0 and write zero bytes.
+
+Test 3 - Read files around the 4,096-byte buffer boundary
+    (
+        for size in 4095 4096 4097 8193; do
+            awk -v size="$size" 'BEGIN { for (i = 0; i < size; i++) printf "%c", 33 + i % 90 }' > "$size.in"
+            ./exercise3 < "$size.in" > "$size.out" && cmp "$size.in" "$size.out" || exit 1
+        done
+    )
+All four runs should exit with status 0 and produce byte-for-byte matches.
+The last size needs two full reads and one one-byte read.
+
+Test 4 - Preserve binary bytes across a buffer refill
+    head -c 4095 /dev/zero > binary.in
+    printf '\377\000\200\032\015\012' >> binary.in
+    ./exercise3 < binary.in > binary.out && cmp binary.in binary.out
+The program should exit with status 0 and all 4,101 bytes should match. The 0xFF
+byte ends the first buffer, and the following NUL starts the next one.

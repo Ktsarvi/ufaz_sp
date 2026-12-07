@@ -1,0 +1,29 @@
+Run the commands from pw3/ex2 on a POSIX system. Setup builds the program in a
+fresh temporary directory and uses that directory for all fixtures.
+A successful cmp prints nothing and exits with status 0.
+
+Setup
+    work_dir=$(mktemp -d)
+    gcc -std=c11 -Wall -Wextra -pedantic exercise2.c -o "$work_dir/exercise2"
+    cd "$work_dir"
+
+Test 1 - Preserve whitespace and a final line without a newline
+    printf 'First line\n\n\tSecond line  ' > text.in
+    ./exercise2 < text.in > text.out && cmp text.in text.out
+The program should exit with status 0 and echo every byte, including the blank
+line, the tab, and the trailing spaces.
+
+Test 2 - Exit immediately on empty input
+    : > empty.in
+    ./exercise2 < empty.in > empty.out && cmp empty.in empty.out
+The program should exit with status 0 and write zero bytes.
+
+Test 3 - Echo a single byte from a pipe
+    printf 'Z' > single.in
+    printf 'Z' | ./exercise2 > single.out && cmp single.in single.out
+The program should exit with status 0 and output one byte, Z.
+
+Test 4 - Preserve raw byte values, including bytes after 0xFF
+    printf '\000\377\101\200\032\015\012' > binary.in
+    ./exercise2 < binary.in > binary.out && cmp binary.in binary.out
+The program should exit with status 0 and all seven bytes should match.
