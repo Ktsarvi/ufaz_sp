@@ -1,0 +1,44 @@
+Run the commands from pw4/ex1 on a POSIX system (or MinGW/Git Bash).
+Setup builds the program in a fresh temporary directory and runs all test cases
+against isolated foo1/foo2 fixtures.
+
+Setup
+    work_dir=$(mktemp -d)
+    gcc -std=c11 -Wall -Wextra -pedantic exercise1.c -o "$work_dir/exercise1"
+    cd "$work_dir"
+
+Test 1 - Equal-length files (interleaving characters)
+    printf 'ACE' > foo1
+    printf 'BDF' > foo2
+    ./exercise1
+Expected output: ABCDEF (exit status 0).
+
+Test 2 - First file shorter than second file (stops at EOF of foo1)
+    printf '13' > foo1
+    printf '245678' > foo2
+    ./exercise1
+Expected output: 1234 (exit status 0). Remaining bytes "5678" in foo2 are not printed.
+
+Test 3 - Second file shorter than first file
+    printf 'ABCD' > foo1
+    printf '12' > foo2
+    ./exercise1
+Expected output: A1B2CD (exit status 0).
+
+Test 4 - Empty first file
+    : > foo1
+    printf 'XYZ' > foo2
+    ./exercise1
+Expected output: empty (0 bytes, exit status 0).
+
+Test 5 - Missing file error handling
+    rm -f foo1
+    printf 'XYZ' > foo2
+    ./exercise1
+Expected behavior: prints "my_open foo1: No such file or directory" to stderr and exits with non-zero status.
+
+Test 6 - Large files crossing the 4096-byte buffer boundary
+    awk 'BEGIN { for (i = 0; i < 5000; i++) printf "A" }' > foo1
+    awk 'BEGIN { for (i = 0; i < 5000; i++) printf "B" }' > foo2
+    ./exercise1 | wc -c
+Expected output: 10000 bytes (alternating "AB"), testing multiple read() refills and write() flushes.
