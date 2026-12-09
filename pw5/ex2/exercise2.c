@@ -1,10 +1,10 @@
 #include <dirent.h>
-#include <errno.h>
-#include <locale.h>
 #include <stdint.h>
+#include <locale.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
+#include <stdlib.h>
+#include <errno.h>
 
 typedef struct {
     char **items;
@@ -12,91 +12,92 @@ typedef struct {
     size_t capacity;
 } NameList;
 
-static int compare_names(const void *a, const void *b) {
-    char *const *first = a;
-    char *const *second = b;
-    return strcoll(*first, *second);
+static int by_name(const void *left, const void *right) {
+    char *const *left_name = left;
+    char *const *right_name = right;
+    return strcoll(*left_name, *right_name);
 }
 
-static int append_name(NameList *names, const char *name) {
-    if (names->count == names->capacity) {
+static int add_name(NameList *list, const char *entry_name) {
+    if (list->count == list->capacity) {
         // Make sure the new array size in bytes fits in size_t.
-        if (names->capacity > SIZE_MAX / sizeof *names->items / 2) {
+        if (list->capacity > SIZE_MAX / sizeof *list->items / 2) {
             return 1;
         }
-        size_t capacity = names->capacity == 0 ? 16 : names->capacity * 2;
-        char **items = realloc(names->items, capacity * sizeof *items);
-        if (items == NULL) {
+        size_t new_capacity = list->capacity == 0 ? 16 : list->capacity * 2;
+        char **resized_items = realloc(list->items, new_capacity * sizeof *resized_items);
+        if (resized_items == NULL) {
             return 1;
         }
-        names->items = items;
-        names->capacity = capacity;
+        list->items = resized_items;
+        list->capacity = new_capacity;
     }
 
     // Copy the name now because readdir can reuse the same buffer.
-    size_t length = strlen(name) + 1;
-    char *copy = malloc(length);
-    if (copy == NULL) {
+    size_t name_size = strlen(entry_name) + 1;
+    char *saved_name = malloc(name_size);
+    if (saved_name == NULL) {
         return 1;
     }
-    memcpy(copy, name, length);
-    names->items[names->count++] = copy;
+    memcpy(saved_name, entry_name, name_size);
+    list->items[list->count++] = saved_name;
     return 0;
 }
 
-static int read_names(DIR *dir, NameList *names) {
+static int load_names(DIR *directory, NameList *list) {
     for (;;) {
         // Clear errno so we can tell a read error from the end of the list.
         errno = 0;
-        struct dirent *entry = readdir(dir);
+        struct dirent *entry = readdir(directory);
         if (entry == NULL) {
             if (errno == 0) {
                 return 0;
             }
-            perror("readdir");
+            perror("Directory read failed");
             return 1;
         }
         // Skip dotfiles as well as "." and "..".
         if (entry->d_name[0] == '.') {
             continue;
         }
-        if (append_name(names, entry->d_name) != 0) {
-            fputs("Could not store directory names\n", stderr);
+        if (add_name(list, entry->d_name) != 0) {
+            fputs("Cannot allocate space for directory names\n", stderr);
             return 1;
         }
     }
 }
 
-int main(int argc, char *argv[]) {
-    if (argc != 2) {
-        fprintf(stderr, "Usage: %s directory\n", argv[0]);
+int main(int arg_count, char *args[]) {
+    if (arg_count != 2) {
+        fprintf(stderr, "Usage: %s <directory>\n", args[0]);
         return 1;
     }
 
-    const char *path = argv[1];
-    DIR *dir = opendir(path);
-    if (dir == NULL) {
-        fprintf(stderr, "Could not open directory %s\n", path);
+    const char *directory_path = args[1];
+    DIR *directory = opendir(directory_path);
+    if (directory == NULL) {
+        fprintf(stderr, "Cannot open '%s' as a directory\n", directory_path);
         return 1;
     }
 
-    NameList names = {0};
-    int status = read_names(dir, &names);
-    closedir(dir);
+    NameList visible_names = {0};
+    int read_status = load_names(directory, &visible_names);
+    closedir(directory);
 
-    if (status == 0) {
-        if (names.count > 1) {
+    if (read_status == 0) {
+        if (visible_names.count > 1) {
             setlocale(LC_COLLATE, "");
-            qsort(names.items, names.count, sizeof *names.items, compare_names);
+            qsort(visible_names.items, visible_names.count,
+                  sizeof *visible_names.items, by_name);
         }
-        for (size_t i = 0; i < names.count; i++) {
-            puts(names.items[i]);
+        for (size_t index = 0; index < visible_names.count; index++) {
+            puts(visible_names.items[index]);
         }
     }
 
-    for (size_t i = 0; i < names.count; i++) {
-        free(names.items[i]);
+    for (size_t index = 0; index < visible_names.count; index++) {
+        free(visible_names.items[index]);
     }
-    free(names.items);
-    return status;
+    free(visible_names.items);
+    return read_status;
 }

@@ -42,5 +42,5 @@ Error cases
 Each command exits with status 1. In the usage line, <program> is the
 executable path supplied by the shell.
 Expected stderr:
-    Could not get information for missing.txt
-    Usage: <program> path
+    Cannot read file status for 'missing.txt'
+    Usage: <program> <file-or-directory>

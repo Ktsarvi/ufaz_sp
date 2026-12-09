@@ -1,66 +1,66 @@
 #include <stdio.h>
-#include <sys/types.h>
 #include <sys/stat.h>
+#include <sys/types.h>
 
-static char file_type(mode_t mode) {
-    if (S_ISREG(mode)) {
+static char type_char(mode_t file_mode) {
+    if (S_ISREG(file_mode)) {
         return '-';
     }
-    if (S_ISDIR(mode)) {
+    if (S_ISDIR(file_mode)) {
         return 'd';
     }
-    if (S_ISCHR(mode)) {
+    if (S_ISCHR(file_mode)) {
         return 'c';
     }
-    if (S_ISFIFO(mode)) {
+    if (S_ISFIFO(file_mode)) {
         return 'p';
     }
 
     return '?';
 }
 
-static void format_mode(mode_t mode, char permissions[11]) {
+static void mode_to_text(mode_t file_mode, char mode_text[11]) {
     // The permission letters are grouped by owner, group, and others.
-    const mode_t masks[] = {
+    const mode_t permission_bits[] = {
         S_IRUSR, S_IWUSR, S_IXUSR,
         S_IRGRP, S_IWGRP, S_IXGRP,
         S_IROTH, S_IWOTH, S_IXOTH
     };
-    const char letters[] = "rwxrwxrwx";
+    const char permission_letters[] = "rwxrwxrwx";
 
-    permissions[0] = file_type(mode);
-    for (size_t i = 0; i < sizeof masks / sizeof masks[0]; i++) {
-        permissions[i + 1] = (mode & masks[i]) ? letters[i] : '-';
+    mode_text[0] = type_char(file_mode);
+    for (size_t index = 0; index < sizeof permission_bits / sizeof permission_bits[0]; index++) {
+        mode_text[index + 1] = (file_mode & permission_bits[index]) ? permission_letters[index] : '-';
     }
-    permissions[10] = '\0';
+    mode_text[10] = '\0';
 
     // Use uppercase if the special bit is set and execute is off.
-    if (mode & 04000) {
-        permissions[3] = (mode & S_IXUSR) ? 's' : 'S';
+    if (file_mode & 04000) {
+        mode_text[3] = (file_mode & S_IXUSR) ? 's' : 'S';
     }
-    if (mode & 02000) {
-        permissions[6] = (mode & S_IXGRP) ? 's' : 'S';
+    if (file_mode & 02000) {
+        mode_text[6] = (file_mode & S_IXGRP) ? 's' : 'S';
     }
-    if (mode & 01000) {
-        permissions[9] = (mode & S_IXOTH) ? 't' : 'T';
+    if (file_mode & 01000) {
+        mode_text[9] = (file_mode & S_IXOTH) ? 't' : 'T';
     }
 }
 
-int main(int argc, char *argv[]) {
-    if (argc != 2) {
-        fprintf(stderr, "Usage: %s path\n", argv[0]);
+int main(int arg_count, char *args[]) {
+    if (arg_count != 2) {
+        fprintf(stderr, "Usage: %s <file-or-directory>\n", args[0]);
         return 1;
     }
 
-    const char *path = argv[1];
-    struct stat info;
-    if (stat(path, &info) < 0) {
-        fprintf(stderr, "Could not get information for %s\n", path);
+    const char *target = args[1];
+    struct stat file_info;
+    if (stat(target, &file_info) < 0) {
+        fprintf(stderr, "Cannot read file status for '%s'\n", target);
         return 1;
     }
 
-    char permissions[11];
-    format_mode(info.st_mode, permissions);
-    printf("%s %s\n", permissions, path);
+    char mode_text[11];
+    mode_to_text(file_info.st_mode, mode_text);
+    printf("%s %s\n", mode_text, target);
     return 0;
 }
