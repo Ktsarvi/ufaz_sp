@@ -1,0 +1,46 @@
+Run from pw5/ex1 in Bash, or in Git Bash with MinGW GCC on Windows.
+
+Setup
+    test_dir=$(mktemp -d)
+    gcc -std=c11 -Wall -Wextra -Wpedantic exercise1.c -o "$test_dir/exercise1.exe"
+    cd "$test_dir"
+    printf 'Hello\n' > sample.txt
+    mkdir docs
+
+Regular file and directory on Windows with MinGW
+    ./exercise1.exe sample.txt
+    ./exercise1.exe docs
+Expected stdout for the files created above:
+    -rw-rw-rw- sample.txt
+    drwxrwxrwx docs
+
+Regular file, directory, and FIFO on Linux
+    chmod 641 sample.txt
+    chmod 750 docs
+    mkfifo pipe
+    chmod 640 pipe
+    ./exercise1.exe sample.txt
+    ./exercise1.exe docs
+    ./exercise1.exe pipe
+Expected stdout:
+    -rw-r----x sample.txt
+    drwxr-x--- docs
+    prw-r----- pipe
+
+Special permission bits on Linux
+    chmod 7751 sample.txt
+    ./exercise1.exe sample.txt
+    chmod 7640 sample.txt
+    ./exercise1.exe sample.txt
+Expected stdout:
+    -rwsr-s--t sample.txt
+    -rwSr-S--T sample.txt
+
+Error cases
+    ./exercise1.exe missing.txt
+    ./exercise1.exe
+Each command exits with status 1. In the usage line, <program> is the
+executable path supplied by the shell.
+Expected stderr:
+    Could not get information for missing.txt
+    Usage: <program> path

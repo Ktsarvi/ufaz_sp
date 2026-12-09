@@ -1,0 +1,42 @@
+Run from pw5/ex2 in Bash, or in Git Bash with MinGW GCC on Windows.
+
+Setup
+    test_dir=$(mktemp -d)
+    gcc -std=c11 -Wall -Wextra -Wpedantic exercise2.c -o "$test_dir/exercise2.exe"
+    cd "$test_dir"
+
+Sorted listing with a subdirectory, a space in a name, and a hidden entry
+    mkdir -p sample/docs
+    touch sample/zebra.txt sample/apple.txt 'sample/notes file.txt' sample/.hidden
+    LC_ALL=C ./exercise2.exe sample
+Expected stdout:
+    apple.txt
+    docs
+    notes file.txt
+    zebra.txt
+
+Empty and hidden-only directories
+    mkdir empty
+    ./exercise2.exe empty
+    touch empty/.hidden
+    ./exercise2.exe empty
+Both runs exit with status 0 and print nothing.
+
+Listing with more than 16 visible entries
+    mkdir many
+    for number in {20..01}; do touch "many/item-$number"; done
+    LC_ALL=C ./exercise2.exe many | tr -d '\r' > actual.txt
+    printf '%s\n' item-{01..20} > expected.txt
+    diff expected.txt actual.txt
+The files match and diff exits with status 0.
+
+Error cases
+    ./exercise2.exe sample/apple.txt
+    ./exercise2.exe missing
+    ./exercise2.exe
+Each command exits with status 1. In the usage line, <program> is the
+executable path supplied by the shell.
+Expected stderr:
+    Could not open directory sample/apple.txt
+    Could not open directory missing
+    Usage: <program> directory
