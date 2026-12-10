@@ -14,7 +14,8 @@ static int scan_devices(const char *folder, const struct stat *terminal,
     }
 
     int found = 0;
-    for (struct dirent *entry = readdir(devices); entry != NULL; entry = readdir(devices)) {
+    struct dirent *entry;
+    while ((entry = readdir(devices)) != NULL) {
         const char *device_name = entry->d_name;
 
         // The standard stream links can point at the terminal itself.

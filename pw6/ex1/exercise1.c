@@ -51,7 +51,7 @@ static int scan_path(const char *path_list, const char *command) {
 
     // Walk the entries in place so adjacent separators keep the empty entry.
     const char *folder = path_list;
-    for (;;) {
+    while (1) {
         size_t folder_size = strcspn(folder, separator);
         if (command == NULL) {
             if (folder_size == 0) {

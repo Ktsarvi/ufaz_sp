@@ -24,7 +24,7 @@ static int enter_folder(const char *folder) {
     }
 
     char full_path[PATH_BUFFER_SIZE];
-    for (;;) {
+    while (1) {
         size_t base_size = strcspn(base, ":");
         if (base_size < sizeof full_path) {
             // An empty entry is the current directory, so it needs no prefix.
