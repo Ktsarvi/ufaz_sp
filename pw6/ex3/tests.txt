@@ -1,0 +1,23 @@
+Run from pw6/ex3 in Bash with GCC on Linux or in the MSYS2 MSYS shell.
+
+Setup
+    test_dir=$(mktemp -d)
+    gcc -std=c11 -Wall -Wextra -Wpedantic exercise3.c -o "$test_dir/terminal.exe"
+    cd "$test_dir"
+
+Read the terminal name
+    ./terminal.exe
+    tty
+Run these in an interactive terminal. Both commands print the same device
+path, such as /dev/pts/0 on Linux or /dev/pty0 in MSYS2.
+
+Repeat with a pseudo-terminal if script is available
+    script -q -e -c './terminal.exe && tty' /dev/null </dev/null
+The two device paths match and script exits with status 0.
+
+Redirect standard input from a file or from the null device
+    printf 'Test input\n' > input.txt
+    ./terminal.exe < input.txt
+    ./terminal.exe < /dev/null
+Each run exits with status 1 and prints this line to stdout:
+    Cannot find a terminal name for standard input

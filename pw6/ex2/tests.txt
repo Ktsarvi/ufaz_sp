@@ -1,0 +1,35 @@
+Run from pw6/ex2 in Bash with GCC on Linux or in the MSYS2 MSYS shell.
+
+Setup
+    test_dir=$(mktemp -d)
+    gcc -std=c11 -Wall -Wextra -Wpedantic exercise2.c -o "$test_dir/chdir.exe"
+    cd "$test_dir"
+    mkdir -p sample first second/sample
+
+Enter a directory directly
+    env -u CDPATH ./chdir.exe sample
+    pwd -P
+The first command prints the absolute path ending in /sample. The shell's
+working directory printed by pwd is still the temporary directory.
+
+Search CDPATH and keep trying after a miss
+    CDPATH=first:second ./chdir.exe sample
+Expected stdout is the absolute path ending in /second/sample.
+
+Use an empty CDPATH entry or an explicit relative path
+    CDPATH=first::second ./chdir.exe sample
+    CDPATH=second ./chdir.exe ./sample
+Both commands print the absolute path ending in /sample under the temporary
+directory itself.
+
+Fall back to the current directory
+    CDPATH=first ./chdir.exe sample
+Expected stdout is the absolute path ending in /sample.
+
+Error cases
+    env -u CDPATH ./chdir.exe missing
+    ./chdir.exe
+Each command exits with status 1. Expected stderr:
+    Cannot enter directory 'missing'
+    Usage: <program> <folder>
+The shell supplies the executable path shown as <program>.

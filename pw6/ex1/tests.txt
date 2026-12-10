@@ -1,0 +1,61 @@
+Run the Bash cases from pw6/ex1 with GCC on Linux or in the MSYS2 MSYS shell.
+
+Setup
+    test_dir=$(mktemp -d)
+    gcc -std=c11 -Wall -Wextra -Wpedantic exercise1.c -o "$test_dir/which.exe"
+    case "$(uname -s)" in MSYS*) cp /usr/bin/msys-2.0.dll "$test_dir";; esac
+    cd "$test_dir"
+    mkdir first second
+    cp which.exe second/demo.exe
+
+List the PATH entries
+    PATH=/bin:/usr/bin:/usr/local/bin ./which.exe
+Expected stdout:
+    /bin
+    /usr/bin
+    /usr/local/bin
+
+Keep an empty PATH entry
+    PATH=first::second ./which.exe
+Expected stdout:
+    first
+    .
+    second
+
+Find an executable and check an explicit path
+    PATH=first:second ./which.exe demo.exe
+    PATH=first:second ./which.exe ./second/demo.exe
+Expected stdout:
+    second/demo.exe
+    ./second/demo.exe
+
+Error cases
+    PATH=first:second ./which.exe missing-command
+    ./which.exe first second
+Each command exits with status 1. Expected stderr:
+    No executable found for 'missing-command'
+    Usage: <program> [command-name]
+The shell supplies the executable path shown as <program>.
+
+Unset PATH on Linux
+    env -u PATH ./which.exe
+Expected exit status is 1, with this line on stderr:
+    Set PATH before running this program
+
+Windows PATH with MinGW and PowerShell
+    $testRoot = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
+    New-Item -ItemType Directory -Path $testRoot, "$testRoot\first", "$testRoot\second" | Out-Null
+    gcc -std=c11 -Wall -Wextra -Wpedantic exercise1.c -o "$testRoot\which.exe"
+    Copy-Item "$testRoot\which.exe" "$testRoot\second\demo.exe"
+    $savedPath = $env:Path
+    try {
+        $env:Path = "$testRoot\first;$testRoot\second"
+        & "$testRoot\which.exe"
+        & "$testRoot\which.exe" demo.exe
+    } finally {
+        $env:Path = $savedPath
+    }
+Expected stdout, with <test-root> replaced by the temporary directory path:
+    <test-root>\first
+    <test-root>\second
+    <test-root>\second/demo.exe
