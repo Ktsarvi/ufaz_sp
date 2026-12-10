@@ -1,8 +1,8 @@
-#include <dirent.h>
 #include <stdio.h>
-#include <string.h>
-#include <sys/stat.h>
+#include <dirent.h>
 #include <unistd.h>
+#include <sys/stat.h>
+#include <string.h>
 
 #define PATH_BUFFER_SIZE 4096
 

@@ -1,9 +1,9 @@
-#include <ctype.h>
 #include <stdio.h>
-#include <stdlib.h>
+#include <ctype.h>
 #include <string.h>
-#include <sys/stat.h>
 #include <unistd.h>
+#include <sys/stat.h>
+#include <stdlib.h>
 
 #define PATH_BUFFER_SIZE 4096
 
