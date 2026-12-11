@@ -2,7 +2,7 @@ Run these commands from pw7/ex3 in Bash on Linux or in the MSYS2 MSYS shell with
 
 Build and create test files
     build_dir=$(mktemp -d)
-    gcc -std=c11 -Wall -Wextra -Wpedantic -Werror exercise3.c -o "$build_dir/exercise3.exe"
+    gcc -Wall -Wextra -Wpedantic -Werror exercise3.c -o "$build_dir/exercise3.exe"
     cd "$build_dir"
     printf 'orbit' > word.txt
     : > blank.txt

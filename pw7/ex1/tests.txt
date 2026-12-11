@@ -2,7 +2,7 @@ Run these commands from pw7/ex1 in Bash on Linux or in the MSYS2 MSYS shell with
 
 Build and run
     build_dir=$(mktemp -d)
-    gcc -std=c11 -Wall -Wextra -Wpedantic -Werror exercise1.c -o "$build_dir/exercise1.exe"
+    gcc -Wall -Wextra -Wpedantic -Werror exercise1.c -o "$build_dir/exercise1.exe"
     "$build_dir/exercise1.exe"
     printf 'Program status: %s\n' "$?"
 

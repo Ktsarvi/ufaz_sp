@@ -2,7 +2,7 @@ Run these commands from pw7/ex2 in Bash on Linux or in the MSYS2 MSYS shell with
 
 Build
     build_dir=$(mktemp -d)
-    gcc -std=c11 -Wall -Wextra -Wpedantic -Werror exercise2.c -o "$build_dir/exercise2.exe"
+    gcc -Wall -Wextra -Wpedantic -Werror exercise2.c -o "$build_dir/exercise2.exe"
 
 One child
     "$build_dir/exercise2.exe" 1
