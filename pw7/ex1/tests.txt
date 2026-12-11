@@ -1,0 +1,18 @@
+Run these commands from pw7/ex1 in Bash on Linux or in the MSYS2 MSYS shell with its GCC.
+
+Build and run
+    build_dir=$(mktemp -d)
+    gcc -std=c11 -Wall -Wextra -Wpedantic -Werror exercise1.c -o "$build_dir/exercise1.exe"
+    "$build_dir/exercise1.exe"
+    printf 'Program status: %s\n' "$?"
+
+Example output
+    Parent started child 5127
+    Child 5127 has parent 5126
+    Child returned 7
+    Program status: 0
+
+Run the program a few more times to check the output with different PIDs.
+The first two lines can appear in either order. The child PID must match on
+both lines, and its last digit must match the value in "Child returned".
+The program itself exits with status 0 after reporting the child's code.

@@ -1,0 +1,39 @@
+Run these commands from pw7/ex2 in Bash on Linux or in the MSYS2 MSYS shell with its GCC.
+
+Build
+    build_dir=$(mktemp -d)
+    gcc -std=c11 -Wall -Wextra -Wpedantic -Werror exercise2.c -o "$build_dir/exercise2.exe"
+
+One child
+    "$build_dir/exercise2.exe" 1
+Example stdout:
+    Child 6149 returned 9
+
+Several children
+    "$build_dir/exercise2.exe" 4
+Example stdout:
+    Child 6156 returned 6
+    Child 6158 returned 8
+    Child 6157 returned 7
+    Child 6159 returned 9
+
+Both runs exit with status 0. Check for one line per child and match each
+reported code to the final digit of that child's PID. The order may vary.
+
+Zero children
+    "$build_dir/exercise2.exe" 0
+Expected status is 0 with no output.
+
+Invalid counts
+    "$build_dir/exercise2.exe" -2
+    "$build_dir/exercise2.exe" three
+    "$build_dir/exercise2.exe" 4x
+    "$build_dir/exercise2.exe" 999999999999999999999999
+Each exits with status 1 and prints this line to stderr:
+    Enter a child count from 0 through INT_MAX
+
+Missing count
+    "$build_dir/exercise2.exe"
+Expected status is 1, with this line on stderr:
+    Usage: <program> <child-count>
+The shell supplies the executable path shown as <program>.

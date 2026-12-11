@@ -1,0 +1,46 @@
+Run these commands from pw7/ex3 in Bash on Linux or in the MSYS2 MSYS shell with its GCC.
+
+Build and create test files
+    build_dir=$(mktemp -d)
+    gcc -std=c11 -Wall -Wextra -Wpedantic -Werror exercise3.c -o "$build_dir/exercise3.exe"
+    cd "$build_dir"
+    printf 'orbit' > word.txt
+    : > blank.txt
+    printf '%016384d' 0 > block.txt
+
+Short input with a shared file offset
+    env -u OPEN_AFTER_FORK ./exercise3.exe word.txt > shared.txt
+    wc -c < shared.txt
+Expected count is 5. The two processes can write those bytes in a different order.
+
+Empty input
+    env -u OPEN_AFTER_FORK ./exercise3.exe blank.txt > shared.txt
+    wc -c < shared.txt
+Expected count is 0.
+
+Shared and separate file offsets
+    env -u OPEN_AFTER_FORK ./exercise3.exe block.txt > shared.txt
+    OPEN_AFTER_FORK=1 ./exercise3.exe block.txt > separate.txt
+    wc -c < shared.txt
+    wc -c < separate.txt
+    cmp block.txt shared.txt
+    cat block.txt block.txt > twice.txt
+    cmp twice.txt separate.txt
+
+The counts should be 16384 and 32768, and both cmp checks should pass.
+With a shared offset, the processes split the reads. With separate offsets,
+each reads the entire file. Every byte in this fixture is the same so write
+order cannot affect the cmp checks.
+
+Missing input file
+    env -u OPEN_AFTER_FORK ./exercise3.exe absent.txt
+    OPEN_AFTER_FORK=1 ./exercise3.exe absent.txt
+Both runs exit with status 1. The shared run reports one error and the
+separate run reports two. Each stderr line starts with:
+    Cannot open 'absent.txt':
+
+Missing file operand
+    ./exercise3.exe
+Expected status is 1, with this line on stderr:
+    Usage: <program> <input-file>
+The shell supplies the executable path shown as <program>.
