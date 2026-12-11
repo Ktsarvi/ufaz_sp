@@ -3,7 +3,7 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
-static int child_report(void) {
+static int child_report() {
     pid_t my_pid = getpid();
     printf("Child %ld has parent %ld\n", (long)my_pid, (long)getppid());
 
@@ -11,7 +11,7 @@ static int child_report(void) {
     return (int)(my_pid % 10);
 }
 
-int main(void) {
+int main() {
     pid_t child_pid = fork();
     if (child_pid < 0) {
         perror("Cannot start the child");

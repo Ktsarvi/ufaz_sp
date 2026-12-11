@@ -41,7 +41,7 @@ static int copy_bytes(int input_fd) {
     }
 }
 
-static int wait_for_reader(void) {
+static int wait_for_reader() {
     int child_status;
     pid_t finished_pid;
     do {
