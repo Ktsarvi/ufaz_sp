@@ -1,0 +1,30 @@
+Run from pw8/ex2 in Linux Bash or in the MSYS2 MSYS shell with its GCC.
+
+Build and create a directory tree
+    build_dir=$(mktemp -d)
+    gcc -Wall -Wextra -Wpedantic -Werror exercise2.c -o "$build_dir/exercise2.exe"
+    cd "$build_dir"
+    mkdir -p archive/2026 empty
+    printf 'First entry\n' > archive/2026/index.txt
+
+Measure the recursive listing
+    ./exercise2.exe archive
+    ./exercise2.exe empty
+
+Each run exits with status 0 and prints one line like this:
+    Listing used 0.000000 CPU seconds
+
+The measured value can vary. A short run may register zero clock ticks.
+
+Check the error from ls
+    ./exercise2.exe no-archive > timing.txt 2> listing-error.txt
+    printf 'Status: %s\n' "$?"
+    cat timing.txt listing-error.txt
+
+The status is nonzero. timing.txt contains the CPU measurement, and
+listing-error.txt contains the error from ls for no-archive.
+
+Omit the directory
+    ./exercise2.exe
+Expected status is 1, with this line on stderr:
+    Usage: <program> <directory>

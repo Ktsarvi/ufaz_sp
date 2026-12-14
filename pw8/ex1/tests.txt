@@ -1,0 +1,35 @@
+Run from pw8/ex1 in Linux Bash or in the MSYS2 MSYS shell with its GCC.
+
+Build and create a sample directory
+    build_dir=$(mktemp -d)
+    gcc -Wall -Wextra -Wpedantic -Werror exercise1.c -o "$build_dir/exercise1.exe"
+    cd "$build_dir"
+    mkdir 'field notes'
+    printf 'Wind from the east\n' > 'field notes/weather.txt'
+
+Time the long listing
+    ./exercise1.exe 'field notes'
+    printf 'Status: %s\n' "$?"
+
+Example output:
+    Listing started at: 1761000000.004000
+    total 4
+    -rw-r--r-- 1 user group 19 Oct 21 12:00 weather.txt
+    Listing finished at: 1761000000.006500
+    Listing took 0.002500 seconds
+    Status: 0
+
+Check that weather.txt appears between the two timestamps. The timestamps
+and listing details vary.
+
+Try a missing directory
+    ./exercise1.exe absent-folder
+    printf 'Status: %s\n' "$?"
+
+The program still prints both timestamps and the elapsed time. ls reports
+absent-folder on stderr, and the status is nonzero.
+
+Omit the directory
+    ./exercise1.exe
+Expected status is 1, with this line on stderr:
+    Usage: <program> <directory>

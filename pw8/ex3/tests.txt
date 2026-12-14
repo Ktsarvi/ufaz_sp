@@ -1,0 +1,35 @@
+Run from pw8/ex3 in Linux Bash or WSL. In the MSYS2 MSYS shell, first
+check that its ps supports "ps eaux" with USER in the first column.
+
+    ps eaux | awk 'NR == 1 { print $1 }'
+
+Build in a temporary directory so the generated foo stays with the tests
+    build_dir=$(mktemp -d)
+    gcc -Wall -Wextra -Wpedantic -Werror exercise3.c -o "$build_dir/exercise3.exe"
+    cd "$build_dir"
+
+Find the current user
+    ./exercise3.exe "$(whoami)"
+    printf 'Status: %s\n' "$?"
+
+Example for a user named student:
+    Active processes found for student
+    Status: 0
+
+Check the saved process list
+    awk 'NR <= 3 { print $1, $2 }' foo
+
+The first line shows USER and PID. The following lines show the owners and
+PIDs from the process snapshot.
+
+Look for an absent user
+    ./exercise3.exe pw8_absent_owner
+    printf 'Status: %s\n' "$?"
+
+The program prints nothing. The status line from the shell is:
+    Status: 1
+
+Omit the username
+    ./exercise3.exe
+Expected status is 1, with this line on stderr:
+    Usage: <program> <username>
