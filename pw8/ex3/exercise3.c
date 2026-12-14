@@ -37,7 +37,7 @@ static int exit_code(pid_t child_pid) {
     return WIFEXITED(child_status) ? WEXITSTATUS(child_status) : 2;
 }
 
-static int save_processes(void) {
+static int save_processes() {
     pid_t ps_pid = fork();
     if (ps_pid < 0) {
         perror("Cannot start the ps process");
