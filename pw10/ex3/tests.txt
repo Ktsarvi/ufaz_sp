@@ -1,0 +1,27 @@
+Run from pw10/ex3 in Linux Bash or the MSYS2 MSYS terminal.
+
+Build
+    build_dir=$(mktemp -d)
+    gcc -Wall -Wextra -Wpedantic -Werror exercise3.c -o "$build_dir/exercise3.exe"
+
+Start a fresh process
+    "$build_dir/exercise3.exe" &
+    listener_pid=$!
+
+Wait for the PID line, then send one signal to that process. Start a fresh
+process and set listener_pid again for each of these commands.
+
+    kill -ILL "$listener_pid"
+    kill -TERM "$listener_pid"
+    kill -USR1 "$listener_pid"
+
+On Linux with English signal descriptions, the expected lines are
+Illegal instruction, Terminated, and User defined signal 1, respectively.
+The wording can vary by system and locale.
+
+Check the exit status after each signal.
+    wait "$listener_pid"
+    printf 'Status: %s\n' "$?"
+
+Each run prints one signal description after its PID line and exits with
+status 0.

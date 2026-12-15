@@ -1,0 +1,35 @@
+Run from pw10/ex1 in Linux Bash or the MSYS2 MSYS terminal.
+
+Build
+    build_dir=$(mktemp -d)
+    gcc -Wall -Wextra -Wpedantic -Werror exercise1.c -o "$build_dir/exercise1.exe"
+
+Count keyboard interrupts
+    "$build_dir/exercise1.exe"
+
+Wait for the PID line, then press Ctrl+C five times. Wait for each counter
+line before sending the next interrupt. Example output:
+
+    PID: 6812
+    Counter: 1
+    Counter: 2
+    Counter: 3
+    Counter: 4
+    Counter: 5
+
+The PID varies. After the fifth interrupt, the process exits with status 0.
+
+Send the same signals from the shell
+    "$build_dir/exercise1.exe" &
+    counter_pid=$!
+
+After the PID line appears, enter the next command five times. Wait for each
+counter line before entering it again.
+
+    kill -INT "$counter_pid"
+
+Check the exit status with these commands.
+    wait "$counter_pid"
+    printf 'Status: %s\n' "$?"
+
+Expect the same five counter lines and Status: 0. Bash may add a job notice.

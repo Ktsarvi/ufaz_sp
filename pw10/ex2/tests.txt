@@ -1,0 +1,49 @@
+Run from pw10/ex2 in Linux Bash or the MSYS2 MSYS terminal with GDB available.
+This exercise debugs the program from Exercise 1.
+
+Build with debug information
+    build_dir=$(mktemp -d)
+    gcc -g -O0 -Wall -Wextra -Wpedantic -Werror ../ex1/exercise1.c -o "$build_dir/counter.exe"
+    cd "$build_dir"
+
+Generate a core dump
+    (ulimit -c unlimited && exec ./counter.exe)
+
+When the PID appears, press Ctrl+C twice. Wait for Counter: 2, then press
+Ctrl+\ to send SIGQUIT. The shell may report Quit (core dumped).
+
+Open the dump
+    ls -l
+    gdb ./counter.exe counter.exe.core
+
+Use the file name produced by your system in the GDB command. MSYS2 uses
+counter.exe.core. Linux may use a name such as core or core.6812. If Linux
+routes dumps elsewhere, use core_pattern to find the configured destination.
+
+    cat /proc/sys/kernel/core_pattern
+
+Use these commands inside GDB.
+    backtrace
+    up
+    down
+    list main
+    print counter
+
+The stack frames can vary by platform. The source listing shows main, and
+print counter should report 2. Quit GDB, repeat the run with three Ctrl+C
+presses before SIGQUIT, open that run's dump, and check that counter is 3.
+
+Capture a core from GDB if Linux did not save one locally
+    gdb ./counter.exe
+
+Set up the signal handlers and start the program from GDB.
+    handle SIGINT nostop noprint pass
+    handle SIGQUIT stop print nopass
+    run
+
+From a second shell, send SIGINT to the printed PID two or three times, waiting
+for each counter line. Then send SIGQUIT. Run the next command when GDB stops.
+    generate-core-file counter-debug.core
+
+Quit GDB, reopen the snapshot with gdb ./counter.exe counter-debug.core, and
+check counter.
