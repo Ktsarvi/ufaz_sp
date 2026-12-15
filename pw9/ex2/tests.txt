@@ -1,0 +1,52 @@
+Linux Bash
+
+Run from pw9/ex2.
+
+gcc -std=c11 -Wall -Wextra -pedantic exercise2.c -o exercise2.exe
+
+Input:
+./exercise2.exe "$(whoami)"
+Output:
+The number of process lines that begin with your username.
+
+Input:
+USER="$(whoami)" ./exercise2.exe
+Output:
+The number of matching lines using USER.
+
+Input:
+./exercise2.exe pw9_no_such_user
+Output:
+0
+
+The process table can change between runs.
+
+Windows MSYS2
+
+From pw9/ex2 in PowerShell, open the MSYS2 shell:
+
+$env:MSYSTEM = 'MSYS'
+$env:CHERE_INVOKING = '1'
+& "$env:LOCALAPPDATA\Programs\PW3-MSYS2\msys64\usr\bin\bash.exe" --login
+
+MSYS2 ps has a different table. This sample prints three lines in Linux ps
+format. Copy the whole block, including the line that says EOF.
+
+Input:
+gcc -std=c11 -Wall -Wextra -pedantic exercise2.c -o exercise2.exe
+mkdir -p test-bin
+cat > test-bin/ps <<'EOF'
+#!/bin/sh
+echo "USER PID"
+echo "demo 123"
+echo "other 124"
+echo "demo 125"
+EOF
+chmod +x test-bin/ps
+PATH="$PWD/test-bin:$PATH" ./exercise2.exe demo
+PATH="$PWD/test-bin:$PATH" USER=demo ./exercise2.exe
+PATH="$PWD/test-bin:$PATH" ./exercise2.exe nobody
+Output:
+2
+2
+0

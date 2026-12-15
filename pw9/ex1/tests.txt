@@ -1,0 +1,34 @@
+Run from pw9/ex1 in Bash on Linux or in the MSYS2 MSYS shell on Windows.
+
+To build and try it from PowerShell:
+
+$env:MSYSTEM = 'MSYS'
+$env:CHERE_INVOKING = '1'
+& "$env:LOCALAPPDATA\Programs\PW3-MSYS2\msys64\usr\bin\bash.exe" --login -c 'gcc -std=c11 -Wall -Wextra -pedantic exercise1.c -o exercise1.exe && echo Hello | ./exercise1.exe'
+
+The examples below use Bash.
+
+gcc -std=c11 -Wall -Wextra -pedantic exercise1.c -o exercise1.exe
+
+Input:
+printf 'Hello\nWorld\n' | ./exercise1.exe
+Output:
+Hello
+World
+
+Input:
+./exercise1.exe < /dev/null
+Output:
+(empty)
+
+Input:
+./exercise1.exe --copy < /bin/ls > toto
+cmp /bin/ls toto
+Output:
+(empty, the files match byte for byte)
+
+Input:
+./exercise1.exe < /bin/ls > toto
+cmp /bin/ls toto
+Output:
+(empty, the files match byte for byte through the pipe too)
